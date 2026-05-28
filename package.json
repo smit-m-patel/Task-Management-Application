@@ -1,0 +1,17 @@
+{
+  "name": "task-management-application",
+  "version": "1.0.0",
+  "description": "Premium Full-Stack Task Management Application with Glassmorphism UI & Real-Time Sync",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "ws": "^8.16.0"
+  }
+}

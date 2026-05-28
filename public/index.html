@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Tracker - Premium Workspace</title>
+  <meta name="description" content="Collaborate, organize, and track your projects in real-time with beautiful glassmorphism designs and live WebSocket synchronization.">
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons for premium visual highlights -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- Dynamic Glow Backgrounds -->
+  <div class="radial-glow glow-1"></div>
+  <div class="radial-glow glow-2"></div>
+  
+  <!-- REAL-TIME SYSTEM TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- AUTHENTICATION OVERLAY SHEET -->
+  <div id="auth-overlay" class="auth-overlay active">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-orbit">
+          <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+        </div>
+        <h1>Task Tracker Workspace</h1>
+        <p class="auth-subtitle">Real-time collaborative task environment</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <h2 class="form-title">Welcome Back</h2>
+        <div class="input-group">
+          <label for="login-username"><i class="fa-solid fa-user"></i> Username</label>
+          <input type="text" id="login-username" required placeholder="e.g., alex_pm" autocomplete="username">
+        </div>
+        <div class="input-group">
+          <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full ripple" id="btn-login-submit">
+          <span>Log In</span> <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        
+        <!-- Pre-populated Quick Sign-in Section to Wow User -->
+        <div class="quick-sign-in">
+          <p class="section-divider"><span>OR QUICK SIGN-IN AS DEMO TEAM</span></p>
+          <div class="demo-buttons">
+            <button type="button" class="demo-user-btn" data-user="alex_pm">
+              <span class="avatar-sm avatar-indigo">A</span>
+              <div class="demo-info">
+                <span class="demo-name">Alex Carter</span>
+                <span class="demo-role">Project Manager</span>
+              </div>
+            </button>
+            <button type="button" class="demo-user-btn" data-user="sophie_dev">
+              <span class="avatar-sm avatar-purple">S</span>
+              <div class="demo-info">
+                <span class="demo-name">Sophie Chen</span>
+                <span class="demo-role">Lead Developer</span>
+              </div>
+            </button>
+            <button type="button" class="demo-user-btn" data-user="marcus_design">
+              <span class="avatar-sm avatar-amber">M</span>
+              <div class="demo-info">
+                <span class="demo-name">Marcus Vance</span>
+                <span class="demo-role">UI/UX Designer</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <p class="auth-switch">Don't have an account? <a href="#" id="to-signup">Sign Up</a></p>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="auth-form">
+        <h2 class="form-title">Join The Team</h2>
+        
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="signup-username"><i class="fa-solid fa-user"></i> Username</label>
+            <input type="text" id="signup-username" required placeholder="username" autocomplete="username">
+          </div>
+          <div class="input-group">
+            <label for="signup-displayname"><i class="fa-solid fa-signature"></i> Full Name</label>
+            <input type="text" id="signup-displayname" required placeholder="Alex Carter">
+          </div>
+        </div>
+
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="signup-password"><i class="fa-solid fa-lock"></i> Password</label>
+            <input type="password" id="signup-password" required placeholder="••••••••" autocomplete="new-password">
+          </div>
+          <div class="input-group">
+            <label for="signup-role"><i class="fa-solid fa-briefcase"></i> Job Role</label>
+            <input type="text" id="signup-role" required placeholder="e.g., QA Engineer">
+          </div>
+        </div>
+
+        <!-- Avatar Selection -->
+        <div class="input-group">
+          <label><i class="fa-solid fa-face-smile"></i> Choose Workspace Avatar</label>
+          <div class="avatar-selector">
+            <label class="avatar-option">
+              <input type="radio" name="signup-avatar" value="avatar-indigo" checked>
+              <span class="avatar-preview avatar-indigo">A</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="signup-avatar" value="avatar-purple">
+              <span class="avatar-preview avatar-purple">A</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="signup-avatar" value="avatar-amber">
+              <span class="avatar-preview avatar-amber">A</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="signup-avatar" value="avatar-rose">
+              <span class="avatar-preview avatar-rose">A</span>
+            </label>
+            <label class="avatar-option">
+              <input type="radio" name="signup-avatar" value="avatar-emerald">
+              <span class="avatar-preview avatar-emerald">A</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full ripple" id="btn-signup-submit">
+          <span>Create Account</span> <i class="fa-solid fa-user-plus"></i>
+        </button>
+        <p class="auth-switch">Already have an account? <a href="#" id="to-login">Log In</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPLICATION WORKSPACE SHELL -->
+  <div id="app-shell" class="app-shell">
+    
+    <!-- LEFT GLASS SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-glow"></div>
+        <div class="logo-container">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <span class="brand-text">Task Tracker</span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-link active" data-target="dashboard" id="nav-dashboard">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="kanban" id="nav-kanban">
+              <i class="fa-solid fa-table-columns"></i>
+              <span>Workflow Board</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="list" id="nav-list">
+              <i class="fa-solid fa-list-check"></i>
+              <span>Task Grid</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="analytics" id="nav-analytics">
+              <i class="fa-solid fa-chart-simple"></i>
+              <span>Analytics</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="chat" id="nav-chat">
+              <i class="fa-solid fa-comments"></i>
+              <span>Team Sync</span>
+              <span class="badge badge-pulse" id="chat-badge" style="display:none;">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Real-time Connected Sync Indicator -->
+      <div class="socket-status-panel">
+        <div class="status-indicator online" id="ws-indicator">
+          <span class="indicator-dot"></span>
+          <span class="indicator-text" id="ws-status-text">Connected Live</span>
+        </div>
+      </div>
+
+      <!-- Profile Card & Theme Toggle -->
+      <div class="sidebar-profile">
+        <div class="profile-details">
+          <div id="user-avatar" class="avatar avatar-md avatar-indigo">A</div>
+          <div class="profile-text">
+            <span class="profile-name" id="user-displayname">User Name</span>
+            <span class="profile-role" id="user-role">Role</span>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <button id="theme-toggle" class="profile-action-btn" title="Toggle Light/Dark Theme" aria-label="Toggle theme">
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <button id="btn-logout" class="profile-action-btn danger" title="Log Out" aria-label="Log out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN BODY -->
+    <main class="main-content">
+      
+      <!-- TOP BAR -->
+      <header class="top-bar">
+        <div class="page-title-container">
+          <h2 id="current-page-title" class="page-title">Dashboard</h2>
+          <p id="current-page-subtitle" class="page-subtitle">Real-time task synchronization center</p>
+        </div>
+        
+        <div class="top-bar-actions">
+          <!-- Real-time search -->
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="global-search" placeholder="Search tasks, tags, users...">
+          </div>
+          
+          <button class="btn btn-primary" id="btn-create-task-trigger">
+            <i class="fa-solid fa-plus"></i> <span>Create Task</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW PANELS -->
+      <div class="view-container">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-panel active">
+          <!-- Metric Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon bg-indigo"><i class="fa-solid fa-folder-open"></i></div>
+              <div class="metric-details">
+                <span class="metric-label">Total Backlog</span>
+                <span class="metric-value" id="stat-total-tasks">0</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon bg-amber"><i class="fa-solid fa-spinner"></i></div>
+              <div class="metric-details">
+                <span class="metric-label">In Progress</span>
+                <span class="metric-value" id="stat-progress-tasks">0</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon bg-purple"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+              <div class="metric-details">
+                <span class="metric-label">In Review</span>
+                <span class="metric-value" id="stat-review-tasks">0</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon bg-emerald"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="metric-details">
+                <span class="metric-label">Completed Tasks</span>
+                <span class="metric-value" id="stat-completed-tasks">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Dashboard Body -->
+          <div class="dashboard-body">
+            <div class="dashboard-column">
+              <!-- Urgent Tasks Carousel/Grid -->
+              <div class="card glass-card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-circle-exclamation text-rose"></i> High Priority Action Items</h3>
+                  <span class="header-badge bg-rose" id="urgent-tasks-count">0</span>
+                </div>
+                <div class="card-body">
+                  <div class="urgent-tasks-list" id="urgent-tasks-list">
+                    <!-- Loaded dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-column">
+              <!-- Real-time Activity Log -->
+              <div class="card glass-card">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-circle-nodes text-indigo animate-pulse"></i> Real-time Workspace Stream</h3>
+                  <span class="live-pulse">LIVE</span>
+                </div>
+                <div class="card-body scroll-vertical" style="max-height: 400px;">
+                  <div class="activity-stream" id="activity-stream">
+                    <!-- Populated dynamically via websocket broadcasts -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. KANBAN BOARD VIEW -->
+        <section id="view-kanban" class="view-panel">
+          <!-- Filters Toolbar -->
+          <div class="toolbar">
+            <div class="filter-group">
+              <label for="kanban-filter-priority">Priority</label>
+              <select id="kanban-filter-priority">
+                <option value="all">All Priorities</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="kanban-filter-assignee">Assignee</label>
+              <select id="kanban-filter-assignee">
+                <option value="all">Everyone</option>
+                <!-- populated dynamically -->
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="kanban-filter-tag">Tag</label>
+              <select id="kanban-filter-tag">
+                <option value="all">All Tags</option>
+                <!-- populated dynamically -->
+              </select>
+            </div>
+            <button class="btn btn-secondary" id="btn-clear-kanban-filters" style="display:none;">
+              Clear Filters
+            </button>
+          </div>
+
+          <!-- Board Columns -->
+          <div class="kanban-board">
+            <!-- column 1 -->
+            <div class="kanban-column" data-status="todo" id="col-todo">
+              <div class="column-header">
+                <div class="column-title-wrapper">
+                  <span class="status-dot todo"></span>
+                  <h4>To Do</h4>
+                </div>
+                <span class="column-count" id="count-todo">0</span>
+              </div>
+              <div class="kanban-cards-wrapper drop-zone" id="cards-todo">
+                <!-- Kanban Cards injected dynamically -->
+              </div>
+            </div>
+
+            <!-- column 2 -->
+            <div class="kanban-column" data-status="in-progress" id="col-in-progress">
+              <div class="column-header">
+                <div class="column-title-wrapper">
+                  <span class="status-dot in-progress"></span>
+                  <h4>In Progress</h4>
+                </div>
+                <span class="column-count" id="count-in-progress">0</span>
+              </div>
+              <div class="kanban-cards-wrapper drop-zone" id="cards-in-progress">
+                <!-- Kanban Cards injected dynamically -->
+              </div>
+            </div>
+
+            <!-- column 3 -->
+            <div class="kanban-column" data-status="in-review" id="col-in-review">
+              <div class="column-header">
+                <div class="column-title-wrapper">
+                  <span class="status-dot in-review"></span>
+                  <h4>In Review</h4>
+                </div>
+                <span class="column-count" id="count-in-review">0</span>
+              </div>
+              <div class="kanban-cards-wrapper drop-zone" id="cards-in-review">
+                <!-- Kanban Cards injected dynamically -->
+              </div>
+            </div>
+
+            <!-- column 4 -->
+            <div class="kanban-column" data-status="completed" id="col-completed">
+              <div class="column-header">
+                <div class="column-title-wrapper">
+                  <span class="status-dot completed"></span>
+                  <h4>Completed</h4>
+                </div>
+                <span class="column-count" id="count-completed">0</span>
+              </div>
+              <div class="kanban-cards-wrapper drop-zone" id="cards-completed">
+                <!-- Kanban Cards injected dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. TASK GRID / LIST VIEW -->
+        <section id="view-list" class="view-panel">
+          <div class="grid-card glass-card">
+            <div class="table-responsive">
+              <table class="task-table">
+                <thead>
+                  <tr>
+                    <th>Task Name</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Assignee</th>
+                    <th>Checklist Progress</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="task-table-body">
+                  <!-- Loaded dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ANALYTICS VIEW -->
+        <section id="view-analytics" class="view-panel">
+          <div class="analytics-grid">
+            
+            <!-- Left Chart Card: Progress Circle Gauge -->
+            <div class="card glass-card analytics-card text-center">
+              <div class="card-header">
+                <h3>Overall Completion Speed</h3>
+              </div>
+              <div class="card-body flex-center-col">
+                <div class="svg-gauge-wrapper">
+                  <svg class="progress-ring" width="180" height="180">
+                    <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.06)" stroke-width="12" fill="transparent" r="70" cx="90" cy="90"/>
+                    <circle id="progress-gauge-ring" class="progress-ring-fg" stroke="url(#indigo-purple-grad)" stroke-width="12" stroke-linecap="round" fill="transparent" r="70" cx="90" cy="90" stroke-dasharray="439.8" stroke-dashoffset="439.8"/>
+                    <defs>
+                      <linearGradient id="indigo-purple-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6366f1" />
+                        <stop offset="100%" stop-color="#a855f7" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="gauge-center-text">
+                    <span id="gauge-percent" class="gauge-value">0%</span>
+                    <span class="gauge-sub">Work Completed</span>
+                  </div>
+                </div>
+                <p class="analytics-caption">Syncs automatically with subtask ticks and task state migrations.</p>
+              </div>
+            </div>
+
+            <!-- Right Chart Card: SVG Bar Graphs -->
+            <div class="card glass-card analytics-card">
+              <div class="card-header">
+                <h3>Volume by Priority Tier</h3>
+              </div>
+              <div class="card-body">
+                <div class="svg-bar-chart-container">
+                  <svg id="priority-bar-chart" viewBox="0 0 400 240" class="svg-bar-chart">
+                    <!-- Background grids -->
+                    <line x1="50" y1="200" x2="380" y2="200" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                    <line x1="50" y1="140" x2="380" y2="140" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                    <line x1="50" y1="80" x2="380" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                    <line x1="50" y1="20" x2="380" y2="20" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                    
+                    <!-- Axes -->
+                    <line x1="50" y1="20" x2="50" y2="200" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                    
+                    <!-- High bar -->
+                    <rect id="bar-high" x="80" y="200" width="50" height="0" rx="4" fill="url(#bar-high-grad)"/>
+                    <text id="bar-high-val" x="105" y="190" text-anchor="middle" fill="#ef4444" font-weight="bold" font-size="12">0</text>
+                    <text x="105" y="220" text-anchor="middle" fill="var(--text-secondary)" font-size="12">High</text>
+
+                    <!-- Medium bar -->
+                    <rect id="bar-medium" x="180" y="200" width="50" height="0" rx="4" fill="url(#bar-med-grad)"/>
+                    <text id="bar-medium-val" x="205" y="190" text-anchor="middle" fill="#f59e0b" font-weight="bold" font-size="12">0</text>
+                    <text x="205" y="220" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Medium</text>
+
+                    <!-- Low bar -->
+                    <rect id="bar-low" x="280" y="200" width="50" height="0" rx="4" fill="url(#bar-low-grad)"/>
+                    <text id="bar-low-val" x="305" y="190" text-anchor="middle" fill="#10b981" font-weight="bold" font-size="12">0</text>
+                    <text x="305" y="220" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Low</text>
+                    
+                    <defs>
+                      <linearGradient id="bar-high-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#f87171" />
+                        <stop offset="100%" stop-color="#ef4444" />
+                      </linearGradient>
+                      <linearGradient id="bar-med-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#fbbf24" />
+                        <stop offset="100%" stop-color="#f59e0b" />
+                      </linearGradient>
+                      <linearGradient id="bar-low-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#34d399" />
+                        <stop offset="100%" stop-color="#10b981" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 5. TEAM CHAT / SYNC VIEW -->
+        <section id="view-chat" class="view-panel">
+          <div class="chat-container glass-card">
+            <div class="chat-header">
+              <div class="chat-title-info">
+                <h3><i class="fa-solid fa-comments text-indigo animate-pulse"></i> Real-time Team Chat</h3>
+                <p>Broadcast messages live to all online workspace users</p>
+              </div>
+              <div class="chat-users-online">
+                <i class="fa-solid fa-users text-emerald"></i> <span id="online-users-count">1</span> Online
+              </div>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages-box">
+              <!-- Dynamically populated websocket chats -->
+              <div class="chat-welcome-notice">
+                <i class="fa-solid fa-wand-magic-sparkles text-rose animate-pulse"></i>
+                <h4>Welcome to your Live Workspace Chat!</h4>
+                <p>Chat live with your team, or invoke our <strong>Workspace AI</strong> assistant by typing <strong>@ai</strong>!</p>
+                <div class="ai-hints-grid">
+                  <span class="ai-hint-tag" onclick="const input = document.getElementById('chat-input'); input.value = '@ai help'; input.focus();">@ai help</span>
+                  <span class="ai-hint-tag" onclick="const input = document.getElementById('chat-input'); input.value = '@ai tasks'; input.focus();">@ai tasks</span>
+                  <span class="ai-hint-tag" onclick="const input = document.getElementById('chat-input'); input.value = '@ai create '; input.focus();">@ai create [title]</span>
+                </div>
+              </div>
+            </div>
+            
+            <form id="chat-message-form" class="chat-input-area">
+              <input type="text" id="chat-input" placeholder="Type a message to your team..." required autocomplete="off">
+              <button type="submit" class="btn btn-primary btn-icon-only">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ---------------------------------------------------- -->
+  <!-- FEATURE MODALS -->
+  <!-- ---------------------------------------------------- -->
+
+  <!-- A. TASK CREATION / EDITING MODAL -->
+  <div id="task-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title-text"><i class="fa-solid fa-square-plus text-indigo"></i> Create Workspace Task</h3>
+        <button class="modal-close-btn" id="btn-close-task-modal" title="Close modal" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="task-form" class="modal-body">
+        <!-- Hidden Task ID input for tracking update vs create -->
+        <input type="hidden" id="task-modal-id">
+
+        <div class="input-group">
+          <label for="task-title">Task Title</label>
+          <input type="text" id="task-title" required placeholder="e.g. Design user profiles UI">
+        </div>
+
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="task-status">Workspace Status</label>
+            <select id="task-status">
+              <option value="todo">To Do</option>
+              <option value="in-progress">In Progress</option>
+              <option value="in-review">In Review</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="task-priority">Priority Level</label>
+            <select id="task-priority">
+              <option value="low">Low Priority</option>
+              <option value="medium" selected>Medium Priority</option>
+              <option value="high">High Priority</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="task-duedate">Due Date</label>
+            <input type="date" id="task-duedate" required>
+          </div>
+          <div class="input-group">
+            <label for="task-assignee">Assign Team Member</label>
+            <select id="task-assignee">
+              <option value="">Unassigned</option>
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="task-description">Detailed Description</label>
+          <textarea id="task-description" rows="3" placeholder="Provide clear task context, deliverables, and details..."></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="task-tags">Tags (comma separated)</label>
+          <input type="text" id="task-tags" placeholder="e.g. frontend, bug, design">
+        </div>
+
+        <!-- Dynamic Checklist Subtasks Component -->
+        <div class="subtasks-container">
+          <label><i class="fa-solid fa-list-check text-indigo"></i> Subtask Checklist</label>
+          <div class="subtask-progress-wrapper" style="display:none;" id="subtask-progress-section">
+            <div class="subtask-progress-bar">
+              <div class="subtask-progress-fill" id="subtask-progress-fill" style="width:0%;"></div>
+            </div>
+            <span class="subtask-progress-text" id="subtask-progress-label">0/0 Tasks</span>
+          </div>
+
+          <div class="subtasks-list" id="modal-subtasks-list">
+            <!-- Checkboxes injected dynamically -->
+          </div>
+
+          <div class="subtask-add-row">
+            <input type="text" id="new-subtask-input" placeholder="Add a new checklist item...">
+            <button type="button" class="btn btn-secondary btn-icon-only" id="btn-add-subtask" title="Add subtask" aria-label="Add subtask">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Task Specific Dynamic Live Activity logs -->
+        <div class="task-activity-container" id="task-activity-section" style="display:none;">
+          <label><i class="fa-solid fa-clock-rotate-left"></i> Task History</label>
+          <div class="task-history-list" id="task-history-list">
+            <!-- loaded dynamically -->
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" id="btn-delete-task" style="display:none;">
+            <i class="fa-solid fa-trash"></i> Delete Task
+          </button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-secondary" id="btn-cancel-task-modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="btn-save-task">Save Task</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
